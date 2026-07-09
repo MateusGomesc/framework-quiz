@@ -61,13 +61,20 @@ abstract public class QuizTemplate {
 
         this.pontos += this.pontuacaoStrategy.pontuar(perguntaAtual.getContextoResposta());
 
-        this.loggerSubject.notificarLog(StatusLog.INFO, "Pergunta respondida com resposta" + (acertou ? "certa" : "errada"));
+        this.loggerSubject.notificarLog(StatusLog.INFO, "Pergunta respondida com resposta " + (acertou ? "certa" : "errada"));
         this.loggerSubject.notificarLog(StatusLog.INFO, "Pontuacao atual do quiz: " + this.pontos);
 
-        this.avancarProximaPergunta();
+        try{
+            this.avancarProximaPergunta();
+        }
+        catch (Exception e){
+            System.out.println(e.getMessage());
+        }
     }
 
-    public void avancarProximaPergunta(){
+    public void avancarProximaPergunta() throws Exception {
+        if(this.view == null) throw new Exception("View não foi passada para quiz template.");
+
         this.indicePerguntaAtual++;
         if(this.indicePerguntaAtual >= this.perguntas.size()){
             view.exibirResultadoFinal(acertos, erros, pontos);
