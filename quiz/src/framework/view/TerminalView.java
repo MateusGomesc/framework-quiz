@@ -20,7 +20,7 @@ public class TerminalView implements QuizView{
     public void exibirPergunta(Pergunta pergunta) {
         long inicio = System.nanoTime();
 
-        System.out.println("  " + pergunta.getEnunciado());
+        System.out.println("\n" + pergunta.getEnunciado());
 
         for(Alternativa a : pergunta.getAlternativas()){
             System.out.println(a.getId() + " - " + a.getTexto());
@@ -39,7 +39,7 @@ public class TerminalView implements QuizView{
     public void exibirResultadoFinal(int acertos, int erros, double pontos) {
         System.out.println("\n-----------------------------------------------\n");
         System.out.println("   Acertos: " + acertos + "  Erros: " + erros);
-        System.out.println("   Pontos obtidos: " + pontos);
+        System.out.printf("   Pontos obtidos: %.2f", pontos);
         System.out.println("\n-----------------------------------------------\n");
     }
 }
