@@ -1,10 +1,8 @@
 package appQuizFutebol;
 
-import appQuizConhecimentosGerais.programacao.QuizConhecimentosGerais;
 import appQuizConhecimentosGerais.programacao.QuizFutebol;
 import framework.core.QuizTemplate;
 import framework.view.QuizView;
-import framework.view.SwingView;
 import framework.view.TerminalView;
 
 public class App {
