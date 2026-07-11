@@ -22,3 +22,7 @@ O framework suporta dois modos computacionais para o cálculo do resultado final
 2.  **Métrica Não-Linear por Tempo:** Aplicação de algoritmos de atenuação baseados em bônus de velocidade. O sistema atribui uma pontuação base fixa acrescida de um gradiente decrescente proporcional aos segundos decorridos na resposta. A função é limitada inferiormente por uma barreira zero, impedindo distorções ou pontuações negativas no sumário final renderizado na janela principal.
     
     $$\text{Pontos da Questão} = \text{Base} + \max(0, \text{Bônus} - \text{Penalidade})$$
+
+## 4. Diagrama UML
+
+<img src="uml-quiz.png" alt="Diagrama UML" ><img/>
